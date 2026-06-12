@@ -1,0 +1,42 @@
+# ==========================================
+# Database & Backup Configuration
+# ==========================================
+# IMPORTANT: Do not commit your actual passwords or URLs to version control!
+# Copy this file to 'backup_config' and fill in your actual details.
+
+# Database Credentials
+export DB_USER="your_database_user"
+export PGPASSWORD="your_database_password"
+export DB_HOST="localhost"
+export DB_PORT="5432"
+
+# Zip Encryption Password
+export ZIPPASSWORD="your_secure_zip_password"
+
+# ==========================================
+# Backup Behavior Settings
+# ==========================================
+# Set to 'true' to skip upload and keep local file, 'false' to upload
+export LOCAL_ONLY=true 
+
+# Absolute path to where backups should be stored locally
+export BACKUP_DIR="/path/to/your/backup/directory"
+
+# Target Databases (Space-separated array)
+DATABASES=(
+    "database_name_1" 
+    "database_name_2" 
+    "database_name_3"
+)
+
+# ==========================================
+# Retry & Upload Settings
+# ==========================================
+# How many times to retry dumping the database if it fails
+export DUMP_MAX_RETRIES=5
+export DUMP_RETRY_DELAY=30 
+
+# Where to send the backup (Ignored if LOCAL_ONLY=true)
+export UPLOAD_URL="https://your-server.com/upload-endpoint"
+export UPLOAD_MAX_RETRIES=3
+export UPLOAD_RETRY_DELAY=10
